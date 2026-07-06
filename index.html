@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2e8d5">
+  <title>Dorfwacht – Taktik-Puzzle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Hauptmenü ===== -->
+  <div id="screen-menu" class="screen">
+    <h1>🏡 Dorfwacht</h1>
+    <p class="tagline">Wilde Tiere bedrohen das Dorf – aber sie verraten jeden ihrer Züge.<br>
+      Schiebe, blockiere und lenke ihre Angriffe um, bevor sie zuschlagen!</p>
+    <h2>1. Wähle deinen Trupp</h2>
+    <div id="squad-list"></div>
+    <h2>2. Wähle die Schwierigkeit</h2>
+    <div id="diff-list"></div>
+    <div class="menu-btns">
+      <button id="btn-start" class="btn primary big">▶ Los geht’s!</button>
+      <button id="btn-help-menu" class="btn">❓ So wird gespielt</button>
+    </div>
+  </div>
+
+  <!-- ===== Gefecht ===== -->
+  <div id="screen-battle" class="screen hidden">
+    <header id="hud">
+      <div id="hud-life"></div>
+      <div id="hud-info"></div>
+      <div id="hud-btns">
+        <button id="btn-reset" class="btn" title="Zug zurücksetzen – probiere gefahrlos aus!">↩ Zug zurücksetzen</button>
+        <button id="btn-end" class="btn primary">Zug beenden ⏭</button>
+        <button id="btn-sound" class="btn icon-btn" title="Ton an/aus">🔊</button>
+        <button id="btn-giveup" class="btn icon-btn" title="Lauf aufgeben">🏳️</button>
+      </div>
+    </header>
+    <div id="board-wrap">
+      <div id="board">
+        <div id="tiles"></div>
+        <div id="overlays"></div>
+        <div id="entities"></div>
+        <div id="floaters"></div>
+      </div>
+    </div>
+    <div id="panel"></div>
+  </div>
+
+  <!-- ===== Zwischenbildschirm ===== -->
+  <div id="screen-inter" class="screen hidden">
+    <div class="center-card" id="inter-content"></div>
+  </div>
+
+  <!-- ===== Ende ===== -->
+  <div id="screen-end" class="screen hidden">
+    <div class="center-card" id="end-content"></div>
+  </div>
+
+  <!-- ===== Spielregeln: von überall erreichbar ===== -->
+  <button id="btn-rules" class="rules-fab" title="Spielregeln anzeigen">❓ Spielregeln</button>
+
+  <!-- ===== Hilfe ===== -->
+  <div id="modal-help" class="modal hidden">
+    <div class="modal-box">
+      <h2>❓ So wird gespielt</h2>
+      <h3>🎯 Dein Ziel</h3>
+      <p>Beschütze das Dorf durch <b>6 Gefechte</b>. Jeder Treffer auf ein Haus 🏠 kostet
+        <b>Dorfleben ❤️</b>. Ist es aufgebraucht, ist der Lauf verloren.</p>
+      <h3>🔄 Ablauf jeder Runde</h3>
+      <ol>
+        <li>Die Tiere zeigen <b>genau</b>, was sie vorhaben: roter Pfeil am Tier, rotes Feld = Angriffsziel. Tippe ein Tier an, um Details zu sehen.</li>
+        <li>Du ziehst jeden deiner drei Wächter (<b>erst laufen, dann eine Aktion</b>).</li>
+        <li>Danach greifen die Tiere an – exakt so wie angekündigt. Dann geht es in die nächste Runde.</li>
+      </ol>
+      <h3>💡 Der Trick</h3>
+      <p>Du musst die Tiere <b>nicht</b> alle besiegen! Es reicht, ihren Schaden zu verhindern:
+        schiebe sie, damit der Angriff <b>ins Leere</b> geht – oder ein <b>anderes Tier</b> trifft.
+        Überstehst du <b>5 Runden</b>, ziehen die Tiere von selbst ab.</p>
+      <h3>💥 Schieben &amp; Hindernisse</h3>
+      <ul>
+        <li>Gegen etwas geschoben = <b>1 Schaden für beide</b>.</li>
+        <li>Fels ⛰️ zerbröselt dabei. Häuser nehmen durch Anrempeln <b>keinen</b> Schaden.</li>
+        <li>Wasser 💧 = sofort versunken. Gilt auch für Wächter – Vorsicht!</li>
+      </ul>
+      <h3>🕳️ Erdlöcher</h3>
+      <p>Dort gräbt sich nächste Runde ein Tier hoch. Stelle eine Figur darauf, um es zu
+        <b>blockieren</b> (kostet sie 1 ❤). Ein Felsblock darauf verschüttet das Loch ganz.</p>
+      <h3>↩ Keine Angst vor Fehlern</h3>
+      <p><b>„Zug zurücksetzen“</b> stellt den Rundenanfang wieder her – probiere so viele Ideen
+        aus, wie du willst. Es gibt keinen Zeitdruck und keinen Zufall beim Ausführen.</p>
+      <button id="btn-help-close" class="btn primary">Alles klar!</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
